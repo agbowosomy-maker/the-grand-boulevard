@@ -29,6 +29,7 @@ urlpatterns = [
     path("api/auth/", include("accounts.urls")),
     path("api/restaurant/", include("restaurant.urls")),
     path("api/menu/", include("menu.urls")),
+    path("api/orders/", include("orders.urls")),
 ]
 
 if settings.DEBUG:

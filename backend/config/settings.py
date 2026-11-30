@@ -46,10 +46,13 @@ INSTALLED_APPS = [
     "corsheaders",
     'accounts',
     'restaurant',
-    'menu'
+    'menu',
+    'orders'
 ]
 
 AUTH_USER_MODEL = "accounts.User"
+
+DELIVERY_FEE_NGN = 2000
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
