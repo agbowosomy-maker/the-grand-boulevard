@@ -1,10 +1,12 @@
 import { Link, NavLink } from "react-router-dom";
 import { ShoppingBag, Menu, X } from "lucide-react";
 import { useState } from "react";
+import { useCart } from "../../context/CartContext";
 import "../../styles/navbar.css";
 
 function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false);
+    const { cartCount } = useCart();
 
     const closeMenu = () => setMenuOpen(false);
 
@@ -42,6 +44,7 @@ function Navbar() {
 
                     <Link to="/cart" className="cart-link" aria-label="Shopping cart">
                         <ShoppingBag size={19} />
+                        <span>Basket ({cartCount})</span>
                     </Link>
                 </div>
             </nav>
