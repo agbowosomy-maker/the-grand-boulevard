@@ -3,6 +3,11 @@ from django.utils import timezone
 from rest_framework import viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
+from rest_framework.parsers import (
+    JSONParser,
+    MultiPartParser,
+    FormParser,
+)
 
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.filters import SearchFilter, OrderingFilter
@@ -31,6 +36,11 @@ class CategoryViewSet(viewsets.ModelViewSet):
 
     serializer_class = CategorySerializer
     permission_classes = [IsAdminOrReadOnly]
+    parser_classes = [
+        JSONParser,
+        MultiPartParser,
+        FormParser,
+    ]
 
     def get_queryset(self):
         queryset = Category.objects.all()
@@ -69,6 +79,12 @@ class FoodItemViewSet(viewsets.ModelViewSet):
         OrderingFilter,
     ]
 
+    parser_classes = [
+        JSONParser,
+        MultiPartParser,
+        FormParser,
+    ]
+
     filterset_class = FoodItemFilter
 
     search_fields = [
@@ -99,6 +115,16 @@ class FoodItemViewSet(viewsets.ModelViewSet):
             queryset = queryset.filter(is_active=True)
 
         return queryset.distinct()
+
+    def destroy(self, request, *args, **kwargs):
+        instance = self.get_object()
+        instance.is_active = False
+        instance.save(update_fields=["is_active", "updated_at"])
+
+        return Response(
+            {"detail": "Food item deactivated successfully."},
+            status=200
+        )
 
     @action(detail=False, methods=["get"])
     def featured(self, request):

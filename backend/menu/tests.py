@@ -6,7 +6,6 @@ from rest_framework import status
 
 from .models import Category, Cuisine, FoodItem
 
-
 User = get_user_model()
 
 
@@ -202,3 +201,62 @@ class MenuAPITests(APITestCase):
         self.assertFalse(serializer.is_valid())
 
         self.assertIn("price", serializer.errors)
+
+    def test_food_detail_is_available_by_slug(self):
+        response = self.client.get(
+            reverse(
+                "food-detail",
+                kwargs={"slug": self.food.slug}
+            )
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["name"], self.food.name)
+
+    def test_administrator_can_update_food(self):
+        self.client.force_authenticate(user=self.admin)
+
+        response = self.client.patch(
+            reverse(
+                "food-detail",
+                kwargs={"slug": self.food.slug}
+            ),
+            {"price": "6500.00"}
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+
+        self.food.refresh_from_db()
+
+        self.assertEqual(str(self.food.price), "6500.00")
+
+    def test_customer_cannot_delete_food(self):
+        self.client.force_authenticate(user=self.customer)
+
+        response = self.client.delete(
+            reverse(
+                "food-detail",
+                kwargs={"slug": self.food.slug}
+            )
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_403_FORBIDDEN
+        )
+
+    def test_administrator_deactivates_instead_of_deleting_food(self):
+        self.client.force_authenticate(user=self.admin)
+
+        response = self.client.delete(
+            reverse(
+                "food-detail",
+                kwargs={"slug": self.food.slug}
+            )
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+
+        self.food.refresh_from_db()
+
+        self.assertFalse(self.food.is_active)

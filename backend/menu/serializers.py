@@ -86,6 +86,29 @@ class FoodItemSerializer(serializers.ModelSerializer):
             "updated_at",
         ]
 
+    def validate_name(self, value):
+        value = value.strip()
+
+        if len(value) < 2:
+            raise serializers.ValidationError(
+                "Food name must contain at least two characters."
+            )
+
+        return value
+
+    def validate_description(self, value):
+        value = value.strip()
+
+        if len(value) < 15:
+            raise serializers.ValidationError(
+                "Please provide a more detailed food description."
+            )
+
+        return value
+
+    def validate_ingredients(self, value):
+        return value.strip()
+
     def validate_price(self, value):
         if value <= 0:
             raise serializers.ValidationError(
