@@ -6,7 +6,7 @@ import {
   cancelReservation,
 } from "../services/reservationService";
 
-import "./reservations.css";
+import "../styles/reservations.css";
 
 export default function ReservationDetailPage() {
   const { reference } = useParams();

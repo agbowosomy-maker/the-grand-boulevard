@@ -6,7 +6,8 @@ import {
   createReservation,
 } from "../services/reservationService";
 
-import "./reservations.css";
+import "../styles/reservations.css";
+
 
 export default function ReservationPage() {
   const navigate = useNavigate();

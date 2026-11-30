@@ -6,7 +6,7 @@ import {
   getMyReservations,
 } from "../services/reservationService";
 
-import "./reservations.css";
+import "../styles/reservations.css";
 
 export default function MyReservationsPage() {
   const [reservations, setReservations] = useState([]);
