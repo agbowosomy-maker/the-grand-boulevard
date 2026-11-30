@@ -1,7 +1,6 @@
-
 from django.contrib import admin
 
-from .models import Order, OrderItem
+from .models import Order, OrderItem, OrderStatusHistory
 
 
 class OrderItemInline(admin.TabularInline):
@@ -79,4 +78,35 @@ class OrderItemAdmin(admin.ModelAdmin):
         "unit_price",
         "quantity",
         "line_total",
+    )
+
+
+@admin.register(OrderStatusHistory)
+class OrderStatusHistoryAdmin(admin.ModelAdmin):
+
+    list_display = (
+        "order",
+        "previous_status",
+        "new_status",
+        "changed_by",
+        "created_at",
+    )
+
+    list_filter = (
+        "new_status",
+        "created_at",
+    )
+
+    search_fields = (
+        "order__reference",
+        "order__customer_name",
+    )
+
+    readonly_fields = (
+        "order",
+        "previous_status",
+        "new_status",
+        "changed_by",
+        "note",
+        "created_at",
     )

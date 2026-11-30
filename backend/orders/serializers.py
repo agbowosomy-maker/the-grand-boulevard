@@ -1,4 +1,3 @@
-
 from decimal import Decimal
 
 from django.conf import settings
@@ -6,7 +5,7 @@ from django.db import transaction
 from rest_framework import serializers
 
 from menu.models import FoodItem
-from .models import Order, OrderItem
+from .models import Order, OrderItem, OrderStatusHistory
 
 
 class CheckoutItemSerializer(serializers.Serializer):
@@ -194,6 +193,14 @@ class CheckoutSerializer(serializers.Serializer):
             for item in prepared_items
         ])
 
+        OrderStatusHistory.objects.create(
+            order=order,
+            previous_status="",
+            new_status=Order.Status.PENDING,
+            changed_by=user,
+            note="Order submitted successfully.",
+        )
+
         return order
 
 
@@ -211,9 +218,35 @@ class OrderItemSerializer(serializers.ModelSerializer):
         ]
 
 
+class OrderStatusHistorySerializer(serializers.ModelSerializer):
+
+    changed_by_name = serializers.SerializerMethodField()
+
+    class Meta:
+        model = OrderStatusHistory
+        fields = [
+            "previous_status",
+            "new_status",
+            "changed_by_name",
+            "note",
+            "created_at",
+        ]
+
+    def get_changed_by_name(self, obj):
+        if not obj.changed_by:
+            return "System"
+        if obj.changed_by.is_staff:
+            return obj.changed_by.get_full_name() or "Restaurant team"
+        return "Customer"
+
+
 class OrderSerializer(serializers.ModelSerializer):
 
     items = OrderItemSerializer(many=True, read_only=True)
+    status_history = OrderStatusHistorySerializer(
+        many=True,
+        read_only=True,
+    )
 
     class Meta:
         model = Order
@@ -235,6 +268,14 @@ class OrderSerializer(serializers.ModelSerializer):
             "status",
             "customer_notes",
             "items",
+            "status_history",
             "created_at",
         ]
         read_only_fields = fields
+
+
+class AdminOrderStatusSerializer(serializers.Serializer):
+
+    status = serializers.ChoiceField(
+        choices=Order.Status.choices,
+    )
