@@ -8,7 +8,6 @@ import MainLayout from "./layouts/MainLayout";
 import HomePage from "./pages/HomePage";
 import MenuPage from "./pages/MenuPage";
 import FoodDetailPage from "./pages/FoodDetailPage";
-import AdminFoodsPage from "./pages/admin/AdminFoodsPage";
 import FoodFormPage from "./pages/admin/FoodFormPage";
 import MenuTaxonomyPage from "./pages/MenuTaxonomyPage";
 import CartPage from "./pages/CartPage";
@@ -16,8 +15,15 @@ import CheckoutPage from "./pages/CheckoutPage";
 import OrderConfirmationPage from "./pages/OrderConfirmationPage";
 import CustomerOrdersPage from "./pages/CustomerOrdersPage";
 import OrderTrackingPage from "./pages/OrderTrackingPage";
+import ReservationPage from "./pages/ReservationPage";
+import MyReservationsPage from "./pages/MyReservationsPage";
+import ReservationDetailPage from "./pages/ReservationDetailPage";
+
+import AdminFoodsPage from "./pages/admin/AdminFoodsPage";
 import AdminOrdersPage from "./pages/admin/AdminOrdersPage";
 import AdminOrderDetailPage from "./pages/admin/AdminOrderDetailPage";
+import AdminReservationsPage from "./pages/admin/AdminReservationsPage";
+import AdminReservationSlotsPage from "./pages/admin/AdminReservationSlotsPage";
 
 function App() {
   return (
@@ -94,6 +100,46 @@ function App() {
   element={
     <AdminProtectedRoute>
       <AdminOrderDetailPage />
+    </AdminProtectedRoute>
+  }
+/>
+<Route
+  path="/reservations"
+  element={<ReservationPage />}
+/>
+
+<Route
+  path="/account/reservations"
+  element={
+    <ProtectedRoute>
+      <MyReservationsPage />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/account/reservations/:reference"
+  element={
+    <ProtectedRoute>
+      <ReservationDetailPage />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/reservations"
+  element={
+    <AdminProtectedRoute>
+      <AdminReservationsPage />
+    </AdminProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/reservation-slots"
+  element={
+    <AdminProtectedRoute>
+      <AdminReservationSlotsPage />
     </AdminProtectedRoute>
   }
 />
