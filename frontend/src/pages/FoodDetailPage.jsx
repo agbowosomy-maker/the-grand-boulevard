@@ -80,12 +80,12 @@ function FoodDetailPage() {
     const price = Number(food.price);
 
     const handleAddToCart = () => {
-        if (!food.is_available || !food.is_active) {
-            return;
+        try {
+            addItem(food);
+            setAdded(true);
+        } catch (err) {
+            setError(err.message);
         }
-
-        addItem(food);
-        setAdded(true);
     };
 
     return (
@@ -221,14 +221,19 @@ function FoodDetailPage() {
                     </div>
 
                     <button
+                        type="button"
                         className="detail-add-button"
                         onClick={handleAddToCart}
-                        disabled={!food.is_available || !food.is_active}
+                        disabled={
+                            !food ||
+                            food.is_available === false ||
+                            food.is_active === false
+                        }
                     >
                         {food.is_available && food.is_active
                             ? added
                                 ? "Added to basket ✓"
-                                : "Add to basket"
+                                : "Add to Basket"
                             : "Currently unavailable"}
                     </button>
 

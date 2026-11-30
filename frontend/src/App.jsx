@@ -7,6 +7,7 @@ import FoodDetailPage from "./pages/FoodDetailPage";
 import AdminFoodsPage from "./pages/admin/AdminFoodsPage";
 import FoodFormPage from "./pages/admin/FoodFormPage";
 import MenuTaxonomyPage from "./pages/MenuTaxonomyPage";
+import CartPage from "./pages/CartPage";
 
 function App() {
   return (
@@ -34,6 +35,7 @@ function App() {
     path="/admin/menu-settings"
     element={<MenuTaxonomyPage />}
 />
+<Route path="/cart" element={<CartPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

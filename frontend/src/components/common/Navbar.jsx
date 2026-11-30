@@ -42,9 +42,14 @@ function Navbar() {
                         My Account
                     </Link>
 
-                    <Link to="/cart" className="cart-link" aria-label="Shopping cart">
+                    <Link
+                        to="/cart"
+                        className="cart-link navbar-cart-link"
+                        aria-label="Shopping cart"
+                    >
                         <ShoppingBag size={19} />
-                        <span>Basket ({cartCount})</span>
+                        <span>Basket</span>
+                        <span className="navbar-cart-count">{cartCount}</span>
                     </Link>
                 </div>
             </nav>
@@ -53,3 +58,4 @@ function Navbar() {
 }
 
 export default Navbar;
+    
