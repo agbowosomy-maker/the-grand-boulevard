@@ -43,7 +43,8 @@ INSTALLED_APPS = [
 
     "rest_framework",
     "corsheaders",
-    'accounts'
+    'accounts',
+    'restaurant'
 ]
 
 AUTH_USER_MODEL = "accounts.User"
