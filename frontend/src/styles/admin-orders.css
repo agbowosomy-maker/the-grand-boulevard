@@ -1,0 +1,257 @@
+
+.admin-orders-page {
+  min-height: 75vh;
+  padding: 45px 5%;
+  background: #F5F0E7;
+  color: #49382D;
+}
+
+.admin-orders-heading {
+  margin-bottom: 35px;
+}
+
+.admin-orders-heading span {
+  color: #9A6045;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.admin-orders-heading h1 {
+  margin: 12px 0;
+  color: #28382C;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(38px, 5vw, 55px);
+  font-weight: 400;
+}
+
+.admin-orders-heading p {
+  color: #74685C;
+  font-size: 13px;
+}
+
+.admin-order-filters {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) 200px 200px;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.admin-order-filters input,
+.admin-order-filters select,
+.admin-order-actions select {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #D9CEB9;
+  border-radius: 0;
+  background: #FFFFFF;
+  color: #49382D;
+  font: inherit;
+  font-size: 13px;
+}
+
+.admin-orders-list {
+  display: grid;
+  gap: 16px;
+}
+
+.admin-order {
+  padding: 23px;
+  border: 1px solid #D9CEB9;
+  background: #FFFFFF;
+}
+
+.admin-order-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: flex-start;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #D9CEB9;
+}
+
+.admin-order-header > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.admin-order-header > div span,
+.admin-order-information > div > span {
+  color: #9A6045;
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.admin-order-header > div strong {
+  overflow-wrap: anywhere;
+  color: #28382C;
+  font-size: 13px;
+}
+
+.admin-order-information {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1.2fr 0.8fr;
+  gap: 20px;
+  padding: 22px 0;
+}
+
+.admin-order-information > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+}
+
+.admin-order-information strong {
+  color: #28382C;
+  font-size: 13px;
+  text-transform: capitalize;
+  overflow-wrap: anywhere;
+}
+
+.admin-order-information small {
+  color: #74685C;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.admin-order-items {
+  padding: 15px 0;
+  border-top: 1px solid #D9CEB9;
+  border-bottom: 1px solid #D9CEB9;
+}
+
+.admin-order-items summary {
+  color: #28382C;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.admin-order-items > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding-top: 15px;
+  color: #74685C;
+  font-size: 12px;
+}
+
+.admin-order-items strong {
+  color: #28382C;
+}
+
+.admin-order-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  padding-top: 20px;
+}
+
+.admin-order-actions label {
+  display: grid;
+  gap: 8px;
+  color: #74685C;
+  font-size: 11px;
+}
+
+.admin-order-actions select {
+  min-width: 190px;
+}
+
+.admin-order-actions a {
+  color: #9A6045;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.admin-orders-error,
+.admin-orders-empty {
+  margin-bottom: 20px;
+  padding: 18px;
+  background: #FFFFFF;
+  color: #9A6045;
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
+  .admin-order-information {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-order-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .admin-order-filters input {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-orders-page {
+    padding: 35px 5%;
+  }
+
+  .admin-order {
+    padding: 17px;
+  }
+
+  .admin-order-information {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .admin-order-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .admin-order-actions select {
+    width: 100%;
+  }
+}
+
+.order-status {
+  display: inline-block;
+  padding: 7px 11px;
+  background: #F5F0E7;
+  color: #49382D;
+  font-size: 11px;
+  text-transform: capitalize;
+}
+
+.status-pending {
+  background: #F5EBD7;
+  color: #795B25;
+}
+
+.status-confirmed {
+  background: #E7EDE5;
+  color: #28382C;
+}
+
+.status-preparing {
+  background: #F1E7DC;
+  color: #80533A;
+}
+
+.status-ready_for_pickup,
+.status-out_for_delivery {
+  background: #E8E9DF;
+  color: #4C573D;
+}
+
+.status-delivered {
+  background: #E2EDE3;
+  color: #28382C;
+}
+
+.status-cancelled {
+  background: #F4E5DF;
+  color: #9A6045;
+}

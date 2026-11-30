@@ -1,0 +1,167 @@
+
+.customer-orders-page,
+.order-tracking-page {
+  min-height: 75vh;
+  padding: 65px 7%;
+  background: #F5F0E7;
+  color: #49382D;
+}
+
+.customer-orders-heading,
+.tracking-heading {
+  margin-bottom: 42px;
+}
+
+.customer-orders-heading > span,
+.tracking-heading > span {
+  color: #9A6045;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.customer-orders-heading h1,
+.tracking-heading h1 {
+  margin: 12px 0;
+  color: #28382C;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(42px, 6vw, 62px);
+  font-weight: 400;
+}
+
+.customer-orders-heading p,
+.tracking-heading p {
+  color: #74685C;
+  line-height: 1.7;
+}
+
+.orders-list {
+  display: grid;
+  gap: 18px;
+}
+
+.customer-order {
+  padding: 25px;
+  border: 1px solid #D9CEB9;
+  background: #FFFFFF;
+}
+
+.customer-order-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #D9CEB9;
+}
+
+.customer-order-top > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.customer-order-top > div span {
+  color: #9A6045;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.customer-order-top > div strong {
+  overflow-wrap: anywhere;
+  color: #28382C;
+  font-size: 13px;
+}
+
+.order-status {
+  padding: 7px 11px;
+  background: #F5F0E7;
+  color: #49382D;
+  font-size: 11px;
+  text-transform: capitalize;
+}
+
+.status-delivered {
+  background: #E5EEE5;
+  color: #28382C;
+}
+
+.status-cancelled {
+  background: #F4E5DF;
+  color: #9A6045;
+}
+
+.customer-order-details {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  padding: 22px 0;
+}
+
+.customer-order-details div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.customer-order-details span {
+  color: #74685C;
+  font-size: 11px;
+}
+
+.customer-order-details strong {
+  color: #28382C;
+  font-size: 13px;
+  text-transform: capitalize;
+}
+
+.customer-order-actions a,
+.orders-empty a {
+  color: #9A6045;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.orders-empty {
+  padding: 55px 20px;
+  background: #FFFFFF;
+  text-align: center;
+}
+
+.orders-empty h2 {
+  color: #28382C;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 32px;
+  font-weight: 400;
+}
+
+.orders-empty p {
+  margin-bottom: 25px;
+  color: #74685C;
+}
+
+.orders-error {
+  padding: 15px;
+  background: #FFFFFF;
+  color: #9A6045;
+}
+
+@media (max-width: 700px) {
+  .customer-orders-page {
+    padding: 45px 5%;
+  }
+
+  .customer-order-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .customer-order {
+    padding: 18px;
+  }
+
+  .customer-order-top {
+    flex-direction: column;
+  }
+}

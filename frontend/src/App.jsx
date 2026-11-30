@@ -1,5 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import ProtectedRoute from "./components/common/ProtectedRoute";
+import AdminProtectedRoute from "./components/common/AdminProtectedRoute";
+
 
 
 import MainLayout from "./layouts/MainLayout";
@@ -12,6 +14,10 @@ import MenuTaxonomyPage from "./pages/MenuTaxonomyPage";
 import CartPage from "./pages/CartPage";
 import CheckoutPage from "./pages/CheckoutPage";
 import OrderConfirmationPage from "./pages/OrderConfirmationPage";
+import CustomerOrdersPage from "./pages/CustomerOrdersPage";
+import OrderTrackingPage from "./pages/OrderTrackingPage";
+import AdminOrdersPage from "./pages/admin/AdminOrdersPage";
+import AdminOrderDetailPage from "./pages/admin/AdminOrderDetailPage";
 
 function App() {
   return (
@@ -55,6 +61,40 @@ function App() {
     <ProtectedRoute>
       <OrderConfirmationPage />
     </ProtectedRoute>
+  }
+/>
+<Route
+  path="/account/orders"
+  element={
+    <ProtectedRoute>
+      <CustomerOrdersPage />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/account/orders/:reference"
+  element={
+    <ProtectedRoute>
+      <OrderTrackingPage />
+    </ProtectedRoute>
+  }
+/>
+<Route
+  path="/admin/orders"
+  element={
+    <AdminProtectedRoute>
+      <AdminOrdersPage />
+    </AdminProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/orders/:reference"
+  element={
+    <AdminProtectedRoute>
+      <AdminOrderDetailPage />
+    </AdminProtectedRoute>
   }
 />
         </Route>

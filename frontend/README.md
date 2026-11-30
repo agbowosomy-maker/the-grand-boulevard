@@ -65,3 +65,47 @@ Pending, Confirmed, Preparing, Ready for Pickup, Out for Delivery, Delivered and
 ## Project Status
 
 Authentication, menu catalog, shopping basket, and checkout/order management implemented.
+
+### Order Management and Tracking
+
+The Grand Boulevard includes a customer order-tracking system and an administrator order-management interface.
+
+**Customer features**
+- View previous orders.
+- View individual order details.
+- Track order progress.
+- View status history and timestamps.
+- Cancel orders while they are still pending.
+- View order items, quantities and historical prices.
+
+**Administrator features**
+- View all customer orders.
+- Search orders by reference and customer details.
+- Filter by order status and fulfilment method.
+- View complete order information.
+- Update order statuses.
+- Inspect order status history.
+
+**Order status workflow**
+
+Pending → Confirmed → Preparing → Ready for Pickup / Out for Delivery → Delivered.
+
+Orders can also be cancelled when permitted by the order workflow.
+
+**Security and business rules**
+- Customers can only retrieve their own orders.
+- Customers can only cancel pending orders.
+- Administrator endpoints require administrator permissions.
+- Django validates all status transitions.
+- Status changes are recorded in an order history table.
+- Historical order information is preserved.
+
+**Additional database model:** `OrderStatusHistory`.
+
+**Administrator API endpoints**
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/orders/manage/` | List and filter orders |
+| GET | `/api/orders/manage/{reference}/` | Retrieve order details |
+| PATCH | `/api/orders/manage/{reference}/status/` | Update order status |
