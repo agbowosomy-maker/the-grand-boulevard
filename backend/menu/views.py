@@ -1,3 +1,4 @@
+from django.db.models import Avg, Count, Q
 from django.utils import timezone
 
 from rest_framework import viewsets
@@ -109,6 +110,21 @@ class FoodItemViewSet(viewsets.ModelViewSet):
             FoodItem.objects
             .select_related("category")
             .prefetch_related("cuisines", "seasonal_specials")
+            .annotate(
+                average_rating=Avg(
+                    "order_items__review__rating",
+                    filter=Q(
+                        order_items__review__moderation_status="approved"
+                    ),
+                ),
+                review_count=Count(
+                    "order_items__review",
+                    filter=Q(
+                        order_items__review__moderation_status="approved"
+                    ),
+                    distinct=True,
+                ),
+            )
         )
 
         if not is_administrator(self.request.user):

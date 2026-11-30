@@ -52,6 +52,9 @@ class FoodItemSerializer(serializers.ModelSerializer):
         required=False
     )
 
+    average_rating = serializers.FloatField(read_only=True)
+    review_count = serializers.IntegerField(read_only=True)
+
     class Meta:
         model = FoodItem
         fields = [
@@ -75,6 +78,8 @@ class FoodItemSerializer(serializers.ModelSerializer):
             "is_available",
             "is_featured",
             "is_active",
+            "average_rating",
+            "review_count",
             "created_at",
             "updated_at",
         ]
@@ -82,6 +87,8 @@ class FoodItemSerializer(serializers.ModelSerializer):
         read_only_fields = [
             "id",
             "slug",
+            "average_rating",
+            "review_count",
             "created_at",
             "updated_at",
         ]

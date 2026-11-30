@@ -48,7 +48,8 @@ INSTALLED_APPS = [
     'restaurant',
     'menu',
     'orders',
-    'reservations'
+    'reservations',
+    'reviews'
 ]
 
 AUTH_USER_MODEL = "accounts.User"

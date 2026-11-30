@@ -109,3 +109,66 @@ Orders can also be cancelled when permitted by the order workflow.
 | GET | `/api/orders/manage/` | List and filter orders |
 | GET | `/api/orders/manage/{reference}/` | Retrieve order details |
 | PATCH | `/api/orders/manage/{reference}/status/` | Update order status |
+## Customer Reviews and Ratings
+
+The Grand Boulevard includes a customer review and rating system that allows customers to share feedback about meals they have purchased.
+
+### Customer features
+- Submit ratings from one to five stars.
+- Write reviews about meals from delivered orders.
+- View personal review history and moderation status.
+- Edit previously submitted reviews.
+- Withdraw reviews.
+- View approved reviews on food detail pages.
+- View average ratings, total review counts and rating distributions.
+
+### Administrator features
+- View and search submitted reviews.
+- Filter reviews by rating and moderation status.
+- Approve or reject reviews.
+- Record moderation notes.
+- Track which administrator processed a review.
+
+### Review moderation statuses
+- Pending
+- Approved
+- Rejected
+- Withdrawn
+
+### Technical implementation
+The review system uses Django REST Framework, PostgreSQL and React.
+
+Each review belongs to a customer and a purchased order item. A unique relationship prevents multiple reviews for the same purchased item.
+
+Only customers who own the delivered order can review its meals. Reviews must pass backend validation and administrator moderation before appearing publicly.
+
+Editing an approved review sends it back for moderation. Withdrawing a review preserves its database record while removing it from public display.
+
+Average ratings and review counts are calculated using approved reviews only.
+
+### Main API endpoints
+
+**Public**
+- `GET /api/reviews/foods/{slug}/`
+- `GET /api/reviews/foods/{slug}/summary/`
+
+**Customer**
+- `GET /api/reviews/`
+- `POST /api/reviews/`
+- `GET /api/reviews/{id}/`
+- `PATCH /api/reviews/{id}/`
+- `POST /api/reviews/{id}/withdraw/`
+- `GET /api/orders/reviewable-items/`
+
+**Administrator**
+- `GET /api/reviews/manage/`
+- `PATCH /api/reviews/manage/{id}/moderate/`
+
+### Review eligibility and security
+- Customers must be authenticated.
+- Reviews must belong to the customer's own delivered orders.
+- Ratings must be between one and five.
+- Reviews are unique per purchased order item.
+- Only approved reviews are publicly visible.
+- Administrator moderation endpoints are protected by role-based permissions.
+- Customers cannot edit, withdraw or view another customer's private reviews.
