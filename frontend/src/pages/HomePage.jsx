@@ -53,7 +53,9 @@ function HomePage() {
             )}
 
             <FeaturedDishes dishes={[]} />
-            <FoodCategories />
+           <FoodCategories
+    categories={homepageData?.categories || []}
+/>
             <Services />
 
             <SeasonalSpecials

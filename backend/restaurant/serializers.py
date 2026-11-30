@@ -1,4 +1,5 @@
 from rest_framework import serializers
+from menu.serializers import FoodItemSerializer
 from .models import (
     RestaurantInformation,
     GalleryImage,
@@ -37,6 +38,8 @@ class TestimonialSerializer(serializers.ModelSerializer):
 
 
 class SeasonalSpecialSerializer(serializers.ModelSerializer):
+    food_items = FoodItemSerializer(many=True, read_only=True)
+
     class Meta:
         model = SeasonalSpecial
         fields = [
@@ -46,4 +49,5 @@ class SeasonalSpecialSerializer(serializers.ModelSerializer):
             "image",
             "start_date",
             "end_date",
+            "food_items",
         ]

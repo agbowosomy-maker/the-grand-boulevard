@@ -1,33 +1,31 @@
 import { Link } from "react-router-dom";
 
-const categories = [
-    "Nigerian & West African",
-    "Pasta & Italian",
-    "Grills & Signature Plates",
-    "Asian & Oriental",
-    "Burgers & Sandwiches",
-    "Desserts & Drinks",
-];
+function FoodCategories({ categories = [] }) {
+    if (!categories.length) {
+        return null;
+    }
 
-function FoodCategories() {
     return (
         <section className="categories-section section-padding">
+
             <div className="section-heading">
                 <span>A LITTLE BIT OF EVERYTHING</span>
                 <h2>Find what you're craving.</h2>
             </div>
 
             <div className="categories-list">
+
                 {categories.map((category) => (
                     <Link
-                        to={`/menu?category=${encodeURIComponent(category)}`}
-                        key={category}
+                        to={`/menu?category=${encodeURIComponent(category.slug)}`}
+                        key={category.id}
                         className="category-link"
                     >
-                        {category}
+                        {category.name}
                         <span>↗</span>
                     </Link>
                 ))}
+
             </div>
         </section>
     );

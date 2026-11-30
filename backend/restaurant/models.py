@@ -53,6 +53,11 @@ class SeasonalSpecial(models.Model):
         blank=True,
         null=True
     )
+    food_items = models.ManyToManyField(
+    "menu.FoodItem",
+    related_name="seasonal_specials",
+    blank=True
+)
     start_date = models.DateField()
     end_date = models.DateField()
     is_active = models.BooleanField(default=True)

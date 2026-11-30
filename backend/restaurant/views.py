@@ -3,6 +3,8 @@ from rest_framework.generics import ListAPIView
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework.permissions import AllowAny
+from menu.models import Category
+from menu.serializers import CategorySerializer
 
 from .models import (
     RestaurantInformation,
@@ -36,10 +38,14 @@ class HomepageView(APIView):
         )[:6]
 
         specials = SeasonalSpecial.objects.filter(
-            is_active=True,
-            start_date__lte=today,
-            end_date__gte=today,
-        )
+    is_active=True,
+    start_date__lte=today,
+    end_date__gte=today,
+).prefetch_related("food_items__category")
+
+        categories = Category.objects.filter(
+    is_active=True
+)
 
         return Response({
             "restaurant": (
@@ -55,4 +61,8 @@ class HomepageView(APIView):
             "seasonal_specials": SeasonalSpecialSerializer(
                 specials, many=True
             ).data,
+            "categories": CategorySerializer(
+    categories,
+    many=True
+).data,
         })

@@ -30,3 +30,4 @@ class TestimonialAdmin(admin.ModelAdmin):
 class SeasonalSpecialAdmin(admin.ModelAdmin):
     list_display = ("title", "start_date", "end_date", "is_active")
     list_filter = ("is_active",)
+    filter_horizontal = ("food_items",)
