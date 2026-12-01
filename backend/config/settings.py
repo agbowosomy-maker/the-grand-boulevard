@@ -50,7 +50,8 @@ INSTALLED_APPS = [
     'orders',
     'reservations',
     'reviews',
-    'enquiries'
+    'enquiries',
+    'dashboard'
 ]
 
 AUTH_USER_MODEL = "accounts.User"

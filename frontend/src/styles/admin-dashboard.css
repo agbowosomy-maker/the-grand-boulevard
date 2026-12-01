@@ -1,0 +1,264 @@
+
+.admin-dashboard {
+  min-height: 100vh;
+  padding: 42px 4%;
+  background: #F5F0E7;
+  color: #49382D;
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 35px;
+}
+
+.dashboard-eyebrow,
+.panel-eyebrow {
+  color: #9A6045;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.dashboard-header h1 {
+  margin: 12px 0 7px;
+  font-family: "Instrument Serif", serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 400;
+}
+
+.dashboard-header p {
+  color: #76695C;
+}
+
+.dashboard-period {
+  display: grid;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.dashboard-period select {
+  min-width: 160px;
+  padding: 12px;
+  border: 1px solid #D9CEB9;
+  background: #FFFFFF;
+  color: #49382D;
+}
+
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.dashboard-revenue-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 22px 0;
+  padding: 28px;
+  background: #28382C;
+  color: #FFFFFF;
+}
+
+.dashboard-revenue-summary div {
+  display: grid;
+  gap: 10px;
+}
+
+.dashboard-revenue-summary span,
+.dashboard-revenue-summary small {
+  color: #D9CEB9;
+}
+
+.dashboard-revenue-summary strong {
+  font-size: clamp(1.3rem, 2.5vw, 2rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr);
+  gap: 20px;
+  margin: 22px 0;
+}
+
+.dashboard-panel {
+  min-width: 0;
+  padding: 24px;
+  background: #FFFFFF;
+  border: 1px solid #E8E0D4;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.panel-heading h2 {
+  margin: 8px 0 0;
+  font-family: "Instrument Serif", serif;
+  font-size: 1.8rem;
+  font-weight: 400;
+}
+
+.panel-heading a {
+  color: #28382C;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.dashboard-chart {
+  width: 100%;
+  height: 290px;
+}
+
+.dashboard-chart-pie {
+  height: 290px;
+}
+
+.dashboard-table-wrap {
+  overflow-x: auto;
+}
+
+.dashboard-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.dashboard-table th,
+.dashboard-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #E8E0D4;
+  text-align: left;
+  white-space: nowrap;
+  font-size: 0.82rem;
+}
+
+.dashboard-table th {
+  color: #76695C;
+  font-weight: 600;
+}
+
+.order-status {
+  padding: 6px 9px;
+  background: #F5F0E7;
+  font-size: 0.75rem;
+  text-transform: capitalize;
+}
+
+.popular-food-list {
+  display: grid;
+}
+
+.popular-food-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px 0;
+  border-bottom: 1px solid #E8E0D4;
+}
+
+.popular-food-rank {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  background: #F5F0E7;
+  color: #9A6045;
+  font-weight: 700;
+}
+
+.popular-food-info {
+  display: grid;
+  flex: 1;
+  gap: 5px;
+  min-width: 0;
+}
+
+.popular-food-info strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.popular-food-info span {
+  color: #76695C;
+  font-size: 0.78rem;
+}
+
+.popular-food-revenue {
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.dashboard-empty,
+.dashboard-state {
+  padding: 25px 0;
+  color: #76695C;
+}
+
+.dashboard-error,
+.dashboard-inline-error {
+  color: #8B3327;
+}
+
+.dashboard-error {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dashboard-secondary-stats {
+  margin-top: 25px;
+}
+
+@media (max-width: 1050px) {
+  .dashboard-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .admin-dashboard {
+    padding: 30px 17px;
+  }
+
+  .dashboard-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .dashboard-period select {
+    width: 100%;
+  }
+
+  .dashboard-revenue-summary {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .dashboard-panel {
+    padding: 17px;
+  }
+
+  .dashboard-chart {
+    height: 250px;
+  }
+
+  .dashboard-table th,
+  .dashboard-table td {
+    padding: 12px 9px;
+  }
+}

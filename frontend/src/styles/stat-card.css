@@ -1,0 +1,42 @@
+
+.stat-card {
+  min-width: 0;
+  padding: 22px;
+  background: #FFFFFF;
+  border: 1px solid #E8E0D4;
+}
+
+.stat-card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.stat-card-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  background: #F5F0E7;
+  color: #9A6045;
+}
+
+.stat-card-label {
+  color: #76695C;
+  font-size: 0.85rem;
+}
+
+.stat-card-value {
+  display: block;
+  margin-top: 22px;
+  color: #28382C;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-card-description {
+  margin: 8px 0 0;
+  color: #76695C;
+  font-size: 0.78rem;
+}

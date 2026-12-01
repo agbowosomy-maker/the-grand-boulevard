@@ -31,6 +31,7 @@ import AdminReservationsPage from "./pages/admin/AdminReservationsPage";
 import AdminReservationSlotsPage from "./pages/admin/AdminReservationSlotsPage";
 import AdminReviewsPage from "./pages/admin/AdminReviewsPage";
 import AdminEnquiriesPage from "./pages/admin/AdminEnquiriesPage";
+import AdminDashboardPage from "./pages/admin/AdminDashboardPage";
 
 function App() {
   return (
@@ -230,6 +231,14 @@ function App() {
   element={
     <AdminProtectedRoute>
       <AdminEnquiriesPage type="private-events" />
+    </AdminProtectedRoute>
+  }
+/>
+<Route
+  path="/admin"
+  element={
+    <AdminProtectedRoute>
+      <AdminDashboardPage />
     </AdminProtectedRoute>
   }
 />

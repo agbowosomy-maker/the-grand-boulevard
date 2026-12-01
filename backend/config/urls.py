@@ -33,6 +33,7 @@ urlpatterns = [
     path("api/reservations/", include("reservations.urls")),
     path("api/reviews/", include("reviews.urls")),
     path("api/enquiries/", include("enquiries.urls")),
+    path("api/dashboard/", include("dashboard.urls")),
 ]
 
 if settings.DEBUG:

@@ -201,3 +201,45 @@ Administrators can:
 
 Enquiries are requests for consideration, not automatically
 confirmed bookings or paid reservations.
+
+
+## Admin Dashboard and Business Analytics
+
+The Grand Boulevard includes an administrator dashboard that
+provides a central overview of restaurant operations.
+
+### Dashboard features
+
+- Total orders and registered customers.
+- Total and active food items.
+- Reservation statistics.
+- Pending and completed orders.
+- Revenue and average order value.
+- Revenue trends across selectable reporting periods.
+- Order status breakdown.
+- Reservation status breakdown.
+- Popular food items ranked by ordered quantities.
+- Recent orders and reservations.
+- Catering and private-event enquiry totals.
+
+### Reporting periods
+
+The dashboard supports:
+
+- Last 7 days
+- Last 30 days
+- Last 90 days
+- Last 12 months
+
+### Data and security
+
+Dashboard figures are calculated from the application's
+database through Django REST Framework API endpoints.
+
+Dashboard access is restricted to authenticated administrators.
+Revenue calculations use the project's recorded payment and
+order statuses rather than hardcoded figures.
+
+### API endpoint
+
+GET /api/dashboard/?days=30
