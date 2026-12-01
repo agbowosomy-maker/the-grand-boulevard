@@ -1,0 +1,142 @@
+
+.enquiry-form {
+  width: 100%;
+  max-width: 950px;
+  margin: 0 auto;
+  color: #49382D;
+}
+
+.enquiry-form-heading {
+  margin-bottom: 42px;
+}
+
+.enquiry-form-heading h2 {
+  margin: 12px 0;
+  font-family: "Instrument Serif", serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 400;
+}
+
+.enquiry-form-heading p {
+  max-width: 620px;
+  line-height: 1.8;
+  color: #76695C;
+}
+
+.eyebrow {
+  color: #9A6045;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.form-section {
+  padding: 30px 0;
+  border-top: 1px solid #D9CEB9;
+}
+
+.form-section h3 {
+  margin: 0 0 24px;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.enquiry-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.enquiry-form input,
+.enquiry-form select,
+.enquiry-form textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 14px 15px;
+  border: 1px solid #D9CEB9;
+  border-radius: 2px;
+  background: #FFFFFF;
+  color: #49382D;
+  font: inherit;
+  font-size: 0.92rem;
+}
+
+.enquiry-form input:focus,
+.enquiry-form select:focus,
+.enquiry-form textarea:focus {
+  outline: 2px solid #9A6045;
+  outline-offset: 2px;
+}
+
+.enquiry-form textarea {
+  resize: vertical;
+}
+
+.enquiry-form .full-width {
+  grid-column: 1 / -1;
+}
+
+.enquiry-disclaimer {
+  margin: 22px 0;
+  color: #76695C;
+  font-size: 0.85rem;
+  line-height: 1.8;
+}
+
+.enquiry-submit {
+  padding: 16px 28px;
+  border: 0;
+  background: #28382C;
+  color: #FFFFFF;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.enquiry-submit:hover {
+  background: #49382D;
+}
+
+.enquiry-submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.form-message {
+  padding: 15px 18px;
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+
+.success-message {
+  background: #E7EEE5;
+  color: #28382C;
+}
+
+.error-message {
+  background: #F6E5E1;
+  color: #8B3327;
+}
+
+@media (max-width: 650px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .enquiry-form .full-width {
+    grid-column: auto;
+  }
+
+  .enquiry-submit {
+    width: 100%;
+  }
+}

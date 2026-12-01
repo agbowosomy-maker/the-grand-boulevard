@@ -1,0 +1,136 @@
+
+.my-enquiries-page,
+.enquiry-detail-page {
+  min-height: 70vh;
+  padding: 75px 7%;
+  background: #F5F0E7;
+  color: #49382D;
+}
+
+.my-enquiries-page > header {
+  margin-bottom: 55px;
+}
+
+.my-enquiries-page h1,
+.enquiry-detail-page h1 {
+  font-family: "Instrument Serif", serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 400;
+}
+
+.my-enquiry-section {
+  margin: 45px 0;
+}
+
+.my-enquiry-section h2,
+.restaurant-response h2 {
+  font-family: "Instrument Serif", serif;
+  font-size: 2rem;
+  font-weight: 400;
+}
+
+.enquiry-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 25px 0;
+  border-bottom: 1px solid #D9CEB9;
+}
+
+.enquiry-reference {
+  color: #9A6045;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+}
+
+.enquiry-row h3 {
+  margin: 9px 0;
+}
+
+.enquiry-row-status {
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.enquiry-row-status a {
+  color: #28382C;
+  font-weight: 600;
+}
+
+.status {
+  display: inline-block;
+  padding: 7px 11px;
+  background: #E5DED1;
+  color: #49382D;
+  font-size: 0.8rem;
+}
+
+.status-accepted {
+  background: #E1EBDD;
+}
+
+.status-declined,
+.status-cancelled {
+  background: #F2E1DC;
+}
+
+.empty-enquiries,
+.enquiries-state {
+  color: #76695C;
+  line-height: 1.8;
+}
+
+.enquiry-detail-page dl {
+  display: grid;
+  grid-template-columns: minmax(150px, 220px) 1fr;
+  gap: 15px;
+  max-width: 750px;
+  margin: 40px 0;
+}
+
+.enquiry-detail-page dt {
+  font-weight: 700;
+}
+
+.enquiry-detail-page dd {
+  margin: 0;
+  line-height: 1.7;
+}
+
+.restaurant-response {
+  max-width: 750px;
+  margin: 35px 0;
+  padding: 25px;
+  background: #FFFFFF;
+  border-left: 4px solid #9A6045;
+}
+
+.enquiry-detail-disclaimer {
+  max-width: 650px;
+  margin-top: 30px;
+  color: #76695C;
+  line-height: 1.8;
+}
+
+@media (max-width: 650px) {
+  .enquiry-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .enquiry-row-status {
+    align-items: flex-start;
+  }
+
+  .enquiry-detail-page dl {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .enquiry-detail-page dd {
+    margin-bottom: 14px;
+  }
+}

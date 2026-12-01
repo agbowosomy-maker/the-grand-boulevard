@@ -41,6 +41,9 @@ function Navbar() {
                     <Link to="/account" className="account-link">
                         My Account
                     </Link>
+                    <NavLink to="/account/enquiries" className="account-link" onClick={closeMenu}>
+                        My Enquiries
+                    </NavLink>
 
                     <Link
                         to="/cart"
@@ -53,9 +56,19 @@ function Navbar() {
                     </Link>
                 </div>
             </nav>
+
+            {/* Administrator navigation */}
+            <nav className="navbar admin-navbar">
+                <span className="admin-navbar-label">Admin</span>
+                <NavLink to="/admin/enquiries/catering" onClick={closeMenu}>
+                    Catering Enquiries
+                </NavLink>
+                <NavLink to="/admin/enquiries/private-events" onClick={closeMenu}>
+                    Private Event Enquiries
+                </NavLink>
+            </nav>
         </header>
     );
 }
 
 export default Navbar;
-    

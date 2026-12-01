@@ -1,0 +1,103 @@
+
+.service-page {
+  background: #F5F0E7;
+  color: #49382D;
+}
+
+.service-hero {
+  min-height: 570px;
+  display: flex;
+  align-items: center;
+  padding: 80px 8%;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  isolation: isolate;
+}
+
+.service-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(25, 30, 25, 0.82),
+    rgba(25, 30, 25, 0.25)
+  );
+  z-index: -1;
+}
+
+.catering-hero {
+  background-image: url("/images/catering-hero.jpg");
+}
+
+.events-hero {
+  background-image: url("/images/private-events-hero.jpg");
+}
+
+.service-hero-content {
+  max-width: 680px;
+  color: #FFFFFF;
+}
+
+.service-hero h1 {
+  margin: 18px 0;
+  font-family: "Instrument Serif", serif;
+  font-size: clamp(3rem, 7vw, 5.8rem);
+  font-weight: 400;
+  line-height: 1.02;
+}
+
+.service-hero p {
+  max-width: 530px;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.service-cta {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 15px 24px;
+  background: #9A6045;
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+.service-intro {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 100px 24px;
+  text-align: center;
+}
+
+.service-intro h2 {
+  margin: 16px 0;
+  font-family: "Instrument Serif", serif;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 400;
+}
+
+.service-intro p {
+  color: #76695C;
+  line-height: 1.9;
+}
+
+.service-form-section {
+  padding: 80px 6%;
+  background: #F5F0E7;
+}
+
+@media (max-width: 650px) {
+  .service-hero {
+    min-height: 480px;
+    padding: 55px 7%;
+  }
+
+  .service-intro {
+    padding: 65px 22px;
+  }
+
+  .service-form-section {
+    padding: 55px 22px;
+  }
+}

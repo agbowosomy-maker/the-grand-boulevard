@@ -172,3 +172,32 @@ Average ratings and review counts are calculated using approved reviews only.
 - Only approved reviews are publicly visible.
 - Administrator moderation endpoints are protected by role-based permissions.
 - Customers cannot edit, withdraw or view another customer's private reviews.
+
+### Catering and Private Events
+
+The Grand Boulevard supports separate catering and private-event
+enquiry workflows.
+
+Customers can:
+
+- Submit catering requests for different occasions.
+- Specify event dates, guest numbers and preferred locations.
+- Describe menu preferences and dietary requirements.
+- Submit private-event enquiries.
+- Specify event purpose and setup preferences.
+- Track their submitted enquiries.
+- View responses and quotations from the restaurant.
+- Cancel eligible enquiries.
+
+Administrators can:
+
+- View and search catering enquiries.
+- View and search private-event enquiries.
+- Filter enquiries by status.
+- Update enquiry statuses.
+- Provide customer-facing responses.
+- Add quotation amounts and currencies.
+- Keep internal administrative notes.
+
+Enquiries are requests for consideration, not automatically
+confirmed bookings or paid reservations.

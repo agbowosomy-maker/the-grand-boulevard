@@ -19,6 +19,10 @@ import ReservationDetailPage from "./pages/ReservationDetailPage";
 import WriteReviewPage from "./pages/WriteReviewPage";
 import MyReviewsPage from "./pages/MyReviewsPage";
 import EditReviewPage from "./pages/EditReviewPage";
+import CateringPage from "./pages/CateringPage";
+import PrivateEventsPage from "./pages/PrivateEventsPage";
+import MyEnquiriesPage from "./pages/MyEnquiriesPage";
+import EnquiryDetailPage from "./pages/EnquiryDetailPage";
 
 import AdminFoodsPage from "./pages/admin/AdminFoodsPage";
 import AdminOrdersPage from "./pages/admin/AdminOrdersPage";
@@ -26,6 +30,7 @@ import AdminOrderDetailPage from "./pages/admin/AdminOrderDetailPage";
 import AdminReservationsPage from "./pages/admin/AdminReservationsPage";
 import AdminReservationSlotsPage from "./pages/admin/AdminReservationSlotsPage";
 import AdminReviewsPage from "./pages/admin/AdminReviewsPage";
+import AdminEnquiriesPage from "./pages/admin/AdminEnquiriesPage";
 
 function App() {
   return (
@@ -187,6 +192,47 @@ function App() {
               </AdminProtectedRoute>
             }
           />
+          {/* Public service pages */}
+<Route path="/catering" element={<CateringPage />} />
+<Route path="/private-events" element={<PrivateEventsPage />} />
+
+{/* Customer account pages */}
+<Route
+  path="/account/enquiries"
+  element={
+    <ProtectedRoute>
+      <MyEnquiriesPage />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/account/enquiries/:type/:id"
+  element={
+    <ProtectedRoute>
+      <EnquiryDetailPage />
+    </ProtectedRoute>
+  }
+/>
+
+{/* Administrator pages */}
+<Route
+  path="/admin/enquiries/catering"
+  element={
+    <AdminProtectedRoute>
+      <AdminEnquiriesPage type="catering" />
+    </AdminProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/enquiries/private-events"
+  element={
+    <AdminProtectedRoute>
+      <AdminEnquiriesPage type="private-events" />
+    </AdminProtectedRoute>
+  }
+/>
         </Route>
       </Routes>
     </BrowserRouter>
